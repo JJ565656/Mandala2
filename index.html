@@ -1,333 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1.0" />
-<title>Orbital Mandala Loop</title>
-<style>
-  :root {
-    --bg-main: #000000;
-    --bg-grad-a: rgba(20,20,20,1);
-    --bg-grad-b: rgba(0,0,0,1);
-    --frame-glow-a: rgba(120,150,255,0.3);
-    --frame-glow-b: rgba(120,255,200,0.15);
-    --ui-radius: 24px;
-    --ui-border: rgba(255,255,255,0.07);
-    --ui-line: rgba(255,255,255,0.08);
-    --text-dim: rgba(255,255,255,0.5);
-    --text-faint: rgba(255,255,255,0.28);
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merging Pattern Morph</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at center, #0a0a0a 25%, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
 
-  * {
-    box-sizing: border-box;
-  }
+    .pattern {
+      position: relative;
+      width: 600px;
+      height: 600px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: rotate 18s linear infinite;
+    }
 
-  body {
-    margin: 0;
-    background: radial-gradient(circle at 50% 40%, var(--bg-grad-a) 0%, var(--bg-grad-b) 70%);
-    min-height: 100vh;
-    width: 100vw;
-    color: white;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "DM Sans", Inter, Roboto, "Helvetica Neue", sans-serif;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
 
-  /* full-viewport presentation frame */
-  .stage {
-    position: relative;
-    width: min(92vmin, 800px);
-    height: min(92vmin, 800px);
-    background: radial-gradient(circle at 50% 50%, rgba(40,40,40,0.4) 0%, rgba(0,0,0,0.55) 60%);
-    border-radius: var(--ui-radius);
-    box-shadow:
-      0 40px 120px rgba(0,0,0,0.9),
-      0 0 140px var(--frame-glow-a),
-      0 0 220px var(--frame-glow-b);
-    border: 1px solid var(--ui-border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+    .tile {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(145deg, #5e60ce, #64dfdf);
+      border-radius: 16px;
+      opacity: 0.9;
+      transform-origin: center;
+      animation: mergePattern 8s ease-in-out infinite;
+      box-shadow: 0 0 25px rgba(100, 255, 255, 0.3);
+    }
 
-  canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-    border-radius: calc(var(--ui-radius) - 4px);
-  }
+    .tile:nth-child(1) { transform: rotate(0deg) translateY(220px); }
+    .tile:nth-child(2) { transform: rotate(45deg) translateY(220px); }
+    .tile:nth-child(3) { transform: rotate(90deg) translateY(220px); }
+    .tile:nth-child(4) { transform: rotate(135deg) translateY(220px); }
+    .tile:nth-child(5) { transform: rotate(180deg) translateY(220px); }
+    .tile:nth-child(6) { transform: rotate(225deg) translateY(220px); }
+    .tile:nth-child(7) { transform: rotate(270deg) translateY(220px); }
+    .tile:nth-child(8) { transform: rotate(315deg) translateY(220px); }
 
-  /* subtle UI tags, you can delete these if you want pure visuals */
-  .tag {
-    position: absolute;
-    left: 16px;
-    top: 16px;
-    font-size: 10px;
-    line-height: 1.2;
-    color: var(--text-dim);
-    letter-spacing: 0.08em;
-    font-weight: 500;
-    text-transform: uppercase;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 8px;
-    padding: 6px 8px;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-    user-select: none;
-    pointer-events: none;
-  }
+    @keyframes mergePattern {
+      0%, 100% {
+        transform: rotate(var(--angle)) translateY(220px) scale(1);
+        border-radius: 16px;
+        background: linear-gradient(145deg, #5e60ce, #64dfdf);
+      }
+      40% {
+        transform: rotate(var(--angle)) translateY(100px) scale(1.1);
+        border-radius: 40%;
+        background: linear-gradient(145deg, #56cfe1, #80ffdb);
+      }
+      50% {
+        transform: rotate(var(--angle)) translateY(0px) scale(0.8);
+        border-radius: 50%;
+        background: linear-gradient(145deg, #72efdd, #56cfe1);
+      }
+      60% {
+        transform: rotate(var(--angle)) translateY(100px) scale(1.1);
+        border-radius: 40%;
+        background: linear-gradient(145deg, #5e60ce, #64dfdf);
+      }
+    }
 
-  .note {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
-    font-size: 10px;
-    line-height: 1.4;
-    text-align: right;
-    color: var(--text-faint);
-    font-weight: 400;
-    user-select: none;
-    pointer-events: none;
-  }
+    .glow {
+      position: absolute;
+      width: 900px;
+      height: 900px;
+      background: radial-gradient(circle, rgba(128,255,255,0.15), transparent 70%);
+      border-radius: 50%;
+      animation: pulseGlow 8s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
 
-  .note span {
-    color: var(--text-dim);
-    font-weight: 500;
-  }
-
-  /* super faint border ring, just for vibe */
-  .ring-overlay {
-    position: absolute;
-    inset: 0;
-    border-radius: var(--ui-radius);
-    pointer-events: none;
-  }
-
-  .ring-overlay::after {
-    content: "";
-    position: absolute;
-    inset: 2px;
-    border-radius: calc(var(--ui-radius) - 2px);
-    border: 1px solid var(--ui-line);
-    box-shadow: 0 0 30px rgba(255,255,255,0.07);
-  }
-</style>
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.2); opacity: 0.6; }
+    }
+  </style>
 </head>
 <body>
-
-<div class="stage">
-  <div class="tag">RADIAL SYSTEM / ORBITAL LOOP</div>
-  <canvas id="orbitCanvas"></canvas>
-  <div class="ring-overlay"></div>
-  <div class="note">
-    <div><span>mode:</span> continuous</div>
-    <div><span>style:</span> gradient arcs</div>
+  <div class="glow"></div>
+  <div class="pattern">
+    <div class="tile" style="--angle: 0deg"></div>
+    <div class="tile" style="--angle: 45deg"></div>
+    <div class="tile" style="--angle: 90deg"></div>
+    <div class="tile" style="--angle: 135deg"></div>
+    <div class="tile" style="--angle: 180deg"></div>
+    <div class="tile" style="--angle: 225deg"></div>
+    <div class="tile" style="--angle: 270deg"></div>
+    <div class="tile" style="--angle: 315deg"></div>
   </div>
-</div>
-
-<script>
-/*
-Overview:
-- We draw multiple "rings"
-- Each ring = several arc segments (not full circles)
-- Those arcs rotate around center at different speeds
-- Each arc stroke is a gradient
-- Result feels like orbiting energy bands
-
-This is built with vanilla Canvas2D for performance.
-*/
-
-(function() {
-  const canvas = document.getElementById("orbitCanvas");
-  const ctx = canvas.getContext("2d");
-
-  // CONFIG  =======================================================
-  const RINGS = [
-    { radiusRatio: 0.18, thickness: 8,  arcCount: 6,  baseHue: 210, rotSpeed:  0.12, arcLenDeg: 70 },
-    { radiusRatio: 0.28, thickness: 10, arcCount: 8,  baseHue: 260, rotSpeed: -0.08, arcLenDeg: 55 },
-    { radiusRatio: 0.40, thickness: 12, arcCount: 10, baseHue: 300, rotSpeed:  0.06, arcLenDeg: 45 },
-    { radiusRatio: 0.54, thickness: 14, arcCount: 12, baseHue: 340, rotSpeed: -0.04, arcLenDeg: 40 },
-    { radiusRatio: 0.68, thickness: 16, arcCount: 14, baseHue:  30, rotSpeed:  0.03, arcLenDeg: 35 }
-  ];
-  // center core pulse (for subtle focal point)
-  const CORE_PULSE_SIZE = 90;
-
-  let t = 0;
-
-  // handle resolution correctly
-  function resizeCanvas() {
-    const rect = canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.resetTransform();
-    ctx.scale(dpr, dpr);
-  }
-  window.addEventListener("resize", resizeCanvas);
-  resizeCanvas();
-
-  function drawGradientArc(cx, cy, radius, startAng, endAng, thickness, hueBase, satBoost, alphaEdge) {
-    // We'll create a gradient along the arc's chord direction (rough but nice)
-    const midAng = (startAng + endAng) / 2;
-    const x1 = cx + Math.cos(midAng) * (radius - thickness * 1.2);
-    const y1 = cy + Math.sin(midAng) * (radius - thickness * 1.2);
-    const x2 = cx + Math.cos(midAng) * (radius + thickness * 1.2);
-    const y2 = cy + Math.sin(midAng) * (radius + thickness * 1.2);
-
-    const grad = ctx.createLinearGradient(x1, y1, x2, y2);
-
-    // We fake a neon-ish band:
-    // center is bright, edges fade out
-    // We'll vary hue slightly for iridescent feel
-    const hueA = hueBase;
-    const hueB = hueBase + satBoost * 20;
-    const hueC = hueBase + satBoost * 40;
-
-    grad.addColorStop(0.0, `hsla(${hueA}, 90%, 65%, 0)`);
-    grad.addColorStop(0.4, `hsla(${hueB}, 95%, 70%, ${alphaEdge})`);
-    grad.addColorStop(0.6, `hsla(${hueC}, 95%, 75%, ${alphaEdge})`);
-    grad.addColorStop(1.0, `hsla(${hueC}, 90%, 65%, 0)`);
-
-    ctx.strokeStyle = grad;
-    ctx.lineWidth = thickness;
-    ctx.lineCap = "round";
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius, startAng, endAng, false);
-    ctx.stroke();
-  }
-
-  function drawCore(cx, cy) {
-    // soft radial pulse halo + square stack in the middle
-    const pulse = 1 + 0.06 * Math.sin(t * 0.03);
-    const maxR = CORE_PULSE_SIZE * pulse;
-
-    // layered glow discs
-    for (let r = maxR; r > 0; r -= 20) {
-      const alpha = (r / maxR) * 0.25;
-      ctx.fillStyle = `rgba(255,255,255,${alpha * 0.12})`;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // rotating square stack gives us that tech / constructed feel
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(t * 0.0015); // slow spin
-
-    for (let i = 0; i < 4; i++) {
-      const size = 60 - i * 10;
-      const localAlpha = 0.3 - i * 0.05;
-      ctx.save();
-      ctx.rotate(i * 0.25);
-      ctx.fillStyle = `rgba(200,200,255,${localAlpha})`;
-      drawRoundedSquare(-size / 2, -size / 2, size, 8);
-      ctx.restore();
-    }
-
-    // center dot
-    ctx.fillStyle = "rgba(255,255,255,0.9)";
-    ctx.beginPath();
-    ctx.arc(0, 0, 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  function drawRoundedSquare(x, y, size, r) {
-    const x2 = x + size;
-    const y2 = y + size;
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.lineTo(x2 - r, y);
-    ctx.quadraticCurveTo(x2, y, x2, y + r);
-    ctx.lineTo(x2, y2 - r);
-    ctx.quadraticCurveTo(x2, y2, x2 - r, y2);
-    ctx.lineTo(x + r, y2);
-    ctx.quadraticCurveTo(x, y2, x, y2 - r);
-    ctx.lineTo(x, y + r);
-    ctx.quadraticCurveTo(x, y, x + r, y);
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  function drawFrame() {
-    const rect = canvas.getBoundingClientRect();
-    const w = rect.width;
-    const h = rect.height;
-    const cx = w / 2;
-    const cy = h / 2;
-
-    // clear canvas
-    ctx.clearRect(0, 0, w, h);
-
-    // GLOBAL slight rotation so everything slowly turns together
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(t * 0.00025); // super slow global drift
-    ctx.translate(-cx, -cy);
-
-    // draw each ring
-    RINGS.forEach((ring, ringIndex) => {
-      const {
-        radiusRatio,
-        thickness,
-        arcCount,
-        baseHue,
-        rotSpeed,
-        arcLenDeg
-      } = ring;
-
-      const radius = radiusRatio * Math.min(w, h) * 0.9;
-
-      // local ring rotation
-      const angleOffset = t * rotSpeed * 0.01; // rad/sec-ish feel
-
-      for (let i = 0; i < arcCount; i++) {
-        // distribute arcs evenly around 360
-        const baseAng = (i / arcCount) * Math.PI * 2 + angleOffset;
-
-        // each arc length in radians
-        const len = (arcLenDeg * Math.PI) / 180;
-
-        // wobble to make it feel alive, a tiny radial breathing
-        const wobble = 1 + 0.03 * Math.sin(t * 0.01 + i * 0.8 + ringIndex);
-        const rActual = radius * wobble;
-
-        // hue drift so rings shimmer instead of being flat
-        const hueDrift = baseHue + Math.sin(t * 0.002 + i * 0.4) * 20;
-
-        // draw gradient arc segment
-        drawGradientArc(
-          cx,
-          cy,
-          rActual,
-          baseAng,
-          baseAng + len,
-          thickness,
-          hueDrift,
-          1.0,      // sat boost
-          0.9       // alpha edge
-        );
-      }
-    });
-
-    ctx.restore();
-
-    // core goes on top so it anchors everything visually
-    drawCore(cx, cy);
-
-    t += 1; // master clock
-    requestAnimationFrame(drawFrame);
-  }
-
-  drawFrame();
-})();
-</script>
 </body>
 </html>
